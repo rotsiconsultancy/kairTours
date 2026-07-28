@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kairi Tours & Safaris — Africa, Guided Since 1984</title>
+  <meta name="description" content="Kairi Tours & Safaris — Kenya's oldest indigenous safari company, crafting authentic East African journeys since 1984." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ivory:#f7f1e7;
+      --paper:#efe2cc;
+      --sand:#d8bd8f;
+      --gold:#d8aa45;
+      --clay:#bf642d;
+      --rust:#8f3f24;
+      --green:#142c24;
+      --green2:#203f32;
+      --ink:#201a14;
+      --muted:#706150;
+      --white:#fffdf8;
+      --shadow: 0 26px 80px rgba(12,20,16,.22);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.18"/></svg>');mix-blend-mode:multiply;opacity:.23}
+    a{text-decoration:none;color:inherit}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:24px 6vw;display:flex;align-items:center;justify-content:space-between;color:var(--white);transition:.35s ease}
+    .nav.scrolled{background:rgba(20,44,36,.92);backdrop-filter:blur(16px);padding-block:14px;box-shadow:0 16px 50px rgba(0,0,0,.18)}
+    .brand{display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .brand-mark{width:44px;height:44px;border:1px solid rgba(216,170,69,.75);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Cinzel,serif;font-size:18px;background:rgba(255,255,255,.06)}
+    .nav-links{display:flex;gap:32px;font-size:13px;text-transform:uppercase;letter-spacing:.18em;font-weight:700;color:rgba(255,253,248,.82)}
+    .nav-links a{position:relative}.nav-links a:after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:1px;background:var(--gold);transition:.3s}.nav-links a:hover:after{width:100%}
+    .nav-cta{padding:13px 20px;border:1px solid rgba(216,170,69,.85);border-radius:999px;color:var(--white);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;background:rgba(216,170,69,.12)}
+
+    .hero{min-height:100vh;position:relative;display:grid;place-items:center;overflow:hidden;background:#111}
+    .hero:before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1547970810-dc1eac37d174?auto=format&fit=crop&w=2400&q=85') center/cover;animation:slowZoom 22s ease-in-out infinite alternate;filter:saturate(.9) contrast(1.04)}
+    .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%, rgba(255,231,179,.12), transparent 30%),linear-gradient(90deg,rgba(7,17,13,.92),rgba(18,26,21,.55) 50%,rgba(7,17,13,.84)),linear-gradient(0deg,rgba(10,15,12,.95),transparent 42%)}
+    @keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+    .hero-inner{position:relative;z-index:2;width:min(1180px,88vw);padding-top:80px;color:var(--white);display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:end}
+    .chapter{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:26px;display:flex;align-items:center;gap:16px}.chapter:before{content:"";width:64px;height:1px;background:var(--gold)}
+    .hero h1{font-family:Cinzel,serif;font-size:clamp(58px,9vw,132px);line-height:.86;letter-spacing:-.055em;text-transform:uppercase;margin-bottom:30px;text-wrap:balance}.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1px rgba(255,253,248,.8)}
+    .hero-copy{font-size:clamp(18px,2vw,24px);line-height:1.55;color:rgba(255,253,248,.84);max-width:650px;margin-bottom:38px}.hero-copy strong{color:var(--white)}
+    .hero-actions{display:flex;gap:16px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 24px;border-radius:999px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;border:1px solid transparent;transition:.25s}.btn.primary{background:var(--clay);color:white;box-shadow:0 16px 40px rgba(191,100,45,.28)}.btn.primary:hover{transform:translateY(-3px);background:#d17438}.btn.ghost{border-color:rgba(255,253,248,.35);color:var(--white);background:rgba(255,255,255,.06);backdrop-filter:blur(10px)}
+    .heritage-card{justify-self:end;width:min(390px,100%);background:rgba(247,241,231,.92);color:var(--ink);border:1px solid rgba(216,170,69,.35);box-shadow:var(--shadow);padding:28px;position:relative;backdrop-filter:blur(18px)}
+    .heritage-card:before{content:"SINCE 1984";position:absolute;right:22px;top:-18px;padding:9px 14px;border-radius:999px;background:var(--green);color:var(--gold);font-size:11px;letter-spacing:.22em;font-weight:900}.stamp{font-family:Cinzel,serif;font-size:58px;line-height:.9;color:var(--rust);margin-bottom:18px}.heritage-card p{color:#5f4f40;line-height:1.65}.signature{margin-top:22px;padding-top:18px;border-top:1px solid rgba(32,26,20,.13);font-family:Cinzel,serif;color:var(--green);font-size:22px}
+    .scroll-cue{position:absolute;z-index:2;bottom:28px;left:50%;transform:translateX(-50%);color:rgba(255,253,248,.7);font-size:11px;letter-spacing:.24em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}.scroll-cue span{width:1px;height:50px;background:linear-gradient(var(--gold),transparent)}
+
+    section{position:relative;padding:110px 6vw}.wrap{width:min(1180px,100%);margin:auto}.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--clay);font-weight:900;margin-bottom:18px}.section-title{font-family:Cinzel,serif;font-size:clamp(42px,6vw,82px);line-height:.96;letter-spacing:-.045em;color:var(--green);max-width:900px}.lead{font-size:19px;line-height:1.8;color:var(--muted);max-width:720px;margin-top:24px}
+    .legacy{background:linear-gradient(135deg,var(--ivory),#ead9bd)}.legacy:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(20,44,36,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,44,36,.05) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(90deg,black,transparent)}
+    .legacy-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center;margin-top:70px}.portrait-stack{position:relative;height:560px}.photo{position:absolute;background-size:cover;background-position:center;box-shadow:var(--shadow);border:10px solid var(--white)}.photo.one{width:72%;height:400px;left:0;top:0;background-image:url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1000&q=85')}.photo.two{width:55%;height:310px;right:0;bottom:0;background-image:url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=85')}.paper-note{position:absolute;left:9%;bottom:66px;background:var(--paper);padding:24px;max-width:270px;transform:rotate(-3deg);box-shadow:0 18px 45px rgba(0,0,0,.18);font-family:Cinzel,serif;color:var(--green);font-size:22px}.timeline{display:grid;gap:18px}.moment{display:grid;grid-template-columns:90px 1fr;gap:26px;padding:24px;border-left:1px solid rgba(191,100,45,.28);background:rgba(255,253,248,.34)}.year{font-family:Cinzel,serif;font-size:30px;color:var(--clay)}.moment h3{font-size:17px;margin-bottom:8px;color:var(--green)}.moment p{line-height:1.65;color:var(--muted)}
+
+    .dreams{background:var(--green);color:var(--white);overflow:hidden}.dreams:before{content:"AFRICA";position:absolute;top:24px;right:-38px;font-family:Cinzel,serif;font-size:22vw;line-height:1;color:rgba(255,255,255,.035);letter-spacing:-.09em}.dreams .section-title{color:var(--white)}.dreams .lead{color:rgba(255,253,248,.68)}.journeys{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:62px}.journey{min-height:460px;position:relative;overflow:hidden;padding:26px;display:flex;align-items:end;border:1px solid rgba(216,170,69,.22);box-shadow:0 30px 80px rgba(0,0,0,.28);transition:.35s}.journey:before{content:"";position:absolute;inset:0;background:var(--img) center/cover;transition:.55s}.journey:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.1) 56%,rgba(0,0,0,.22))}.journey:hover{transform:translateY(-8px)}.journey:hover:before{transform:scale(1.08)}.journey-content{position:relative;z-index:2}.journey small{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-weight:900}.journey h3{font-family:Cinzel,serif;font-size:34px;line-height:1;margin:12px 0}.journey p{color:rgba(255,253,248,.73);line-height:1.65}
+
+    .difference{background:var(--white)}.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:60px}.panel{padding:42px;border:1px solid rgba(32,26,20,.11);min-height:440px}.panel.generic{background:#eee5d8;color:#75685b}.panel.kairi{background:var(--green);color:var(--white);box-shadow:var(--shadow);position:relative;overflow:hidden}.panel.kairi:before{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(216,170,69,.22);border-radius:50%;right:-90px;top:-90px}.panel h3{font-family:Cinzel,serif;font-size:36px;margin-bottom:30px}.checks{display:grid;gap:18px}.check{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.13);font-weight:700}.generic .check{border-bottom-color:rgba(32,26,20,.12);font-weight:600}.tick{color:var(--gold);font-size:24px}
+
+    .quote-band{padding:140px 6vw;background:url('https://images.unsplash.com/photo-1535941339077-2dd1c7963098?auto=format&fit=crop&w=2200&q=85') center/cover fixed;position:relative;color:white}.quote-band:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,44,36,.94),rgba(20,44,36,.55))}.quote-inner{position:relative;width:min(980px,100%);margin:auto}.quote-inner h2{font-family:Cinzel,serif;font-size:clamp(42px,7vw,92px);line-height:.98;letter-spacing:-.05em}.quote-inner p{font-size:21px;line-height:1.85;max-width:680px;color:rgba(255,253,248,.78);margin-top:28px}.quote-inner em{color:var(--gold);font-style:normal}
+
+    .voices{background:linear-gradient(180deg,#f7f1e7,#fffdf8)}.review-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:60px}.map-card{background:var(--green);color:white;padding:48px;min-height:430px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.map-card:before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=70') center/cover;opacity:.17;filter:grayscale(1)}.map-card h3,.map-card p,.pin-list{position:relative}.map-card h3{font-family:Cinzel,serif;font-size:46px;margin-bottom:18px}.map-card p{color:rgba(255,253,248,.72);line-height:1.7}.pin-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}.pin{border:1px solid rgba(216,170,69,.35);padding:10px 14px;border-radius:999px;color:var(--gold);font-weight:800;font-size:13px}.reviews{display:grid;gap:18px}.review{background:white;padding:28px;border:1px solid rgba(32,26,20,.1);box-shadow:0 12px 36px rgba(12,20,16,.07)}.stars{color:var(--clay);letter-spacing:.12em;margin-bottom:12px}.review p{line-height:1.72;color:#5c5148}.review strong{display:block;margin-top:18px;color:var(--green)}
+
+    .final-cta{padding:130px 6vw;background:var(--ink);color:white;text-align:center;overflow:hidden}.final-cta:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(216,170,69,.2),transparent 38%)}.final-cta .wrap{position:relative}.final-cta h2{font-family:Cinzel,serif;font-size:clamp(50px,9vw,118px);line-height:.9;letter-spacing:-.06em}.final-cta p{margin:26px auto 36px;max-width:660px;color:rgba(255,253,248,.72);font-size:20px;line-height:1.75}
+    footer{background:#120f0c;color:rgba(255,253,248,.62);padding:34px 6vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}.footer-links{display:flex;gap:18px;color:var(--gold)}
+    @media(max-width:900px){.nav-links{display:none}.nav{padding-inline:22px}.hero-inner,.legacy-grid,.review-grid,.compare{grid-template-columns:1fr}.hero-inner{align-items:center;padding-top:140px;padding-bottom:90px}.heritage-card{justify-self:start}.journeys{grid-template-columns:1fr}.portrait-stack{height:440px}.hero h1{font-size:clamp(52px,18vw,96px)}section{padding:84px 22px}.quote-band{background-attachment:scroll;padding:100px 22px}}
+  </style>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a href="#" class="brand"><span class="brand-mark">K</span><span>Kairi Tours</span></a>
+    <nav class="nav-links"><a href="#legacy">Legacy</a><a href="#journeys">Journeys</a><a href="#why">Why Kairi</a><a href="#contact">Contact</a></nav>
+    <a class="nav-cta" href="https://wa.me/254722518843">Plan Safari</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="chapter">Chapter 1984</div>
+          <h1>Africa <span>Guided</span> Since 1984</h1>
+          <p class="hero-copy">Before safari became a search result, <strong>Kairi was already guiding Africa.</strong> Four decades of East African journeys, crafted by Kenya’s oldest indigenous safari company.</p>
+          <div class="hero-actions"><a href="#contact" class="btn primary">Begin Your Journey</a><a href="#legacy" class="btn ghost">Discover The Legacy</a></div>
+        </div>
+        <aside class="heritage-card">
+          <div class="stamp">40+ Years</div>
+          <p>From Nairobi’s first travel counters to the wide plains of the Mara, Kairi has carried generations of travelers into the wild with care, knowledge and quiet confidence.</p>
+          <div class="signature">Kairi Tours & Safaris</div>
+        </aside>
+      </div>
+      <div class="scroll-cue">Scroll <span></span></div>
+    </section>
+
+    <section class="legacy" id="legacy">
+      <div class="wrap">
+        <div class="kicker">The Heritage</div>
+        <h2 class="section-title">Not a new safari company. A Kenyan travel institution.</h2>
+        <p class="lead">Kairi’s strongest asset is not a package price. It is time — the trust earned from guiding travelers through East Africa since 1984.</p>
+        <div class="legacy-grid">
+          <div class="portrait-stack">
+            <div class="photo one"></div><div class="photo two"></div><div class="paper-note">Karibu. Your African story begins here.</div>
+          </div>
+          <div class="timeline">
+            <div class="moment"><div class="year">1984</div><div><h3>The journey begins</h3><p>A Kenyan-owned safari company begins welcoming travelers into East Africa with local expertise and personal care.</p></div></div>
+            <div class="moment"><div class="year">1990s</div><div><h3>Routes become relationships</h3><p>Guides, lodges, parks and guests become part of a growing network of trusted safari experiences.</p></div></div>
+            <div class="moment"><div class="year">2000s</div><div><h3>East Africa expands</h3><p>Journeys grow across Kenya, Tanzania, Uganda and the Indian Ocean coast.</p></div></div>
+            <div class="moment"><div class="year">Today</div><div><h3>Heritage, reborn digitally</h3><p>A four-decade safari brand ready to meet international travelers with a modern, premium digital presence.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dreams" id="journeys">
+      <div class="wrap">
+        <div class="kicker">Signature Journeys</div>
+        <h2 class="section-title">Sell the dream first. The itinerary follows.</h2>
+        <p class="lead">For international travelers, the first purchase is trust. Then wonder. Then the package.</p>
+        <div class="journeys">
+          <article class="journey" style="--img:url('https://images.unsplash.com/photo-1504432842672-1a79f78e4084?auto=format&fit=crop&w=1000&q=85')"><div class="journey-content"><small>The Great Migration</small><h3>Mara, in Motion</h3><p>Witness one of Earth’s greatest natural spectacles with guides who understand the rhythm of the plains.</p></div></article>
+          <article class="journey" style="--img:url('https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1000&q=85')"><div class="journey-content"><small>Amboseli Giants</small><h3>Elephants & Kilimanjaro</h3><p>A timeless Kenyan scene: dust, golden light and elephants moving beneath Africa’s tallest mountain.</p></div></article>
+          <article class="journey" style="--img:url('https://images.unsplash.com/photo-1549366021-9f761d040a94?auto=format&fit=crop&w=1000&q=85')"><div class="journey-content"><small>Luxury East Africa</small><h3>Private, Seamless, Personal</h3><p>Handpicked lodges, airport-to-airport support and journeys designed around your pace.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="difference" id="why">
+      <div class="wrap">
+        <div class="kicker">Why Kairi</div>
+        <h2 class="section-title">The difference between booking a safari and being guided through one.</h2>
+        <div class="compare">
+          <div class="panel generic"><h3>Generic Operator</h3><div class="checks"><div class="check"><span>Price-first packages</span><span>—</span></div><div class="check"><span>Template itineraries</span><span>—</span></div><div class="check"><span>Limited local history</span><span>—</span></div><div class="check"><span>Transactional experience</span><span>—</span></div></div></div>
+          <div class="panel kairi"><h3>Kairi Experience</h3><div class="checks"><div class="check"><span>40+ years of heritage</span><span class="tick">✓</span></div><div class="check"><span>Kenyan-owned expertise</span><span class="tick">✓</span></div><div class="check"><span>Personal safari designers</span><span class="tick">✓</span></div><div class="check"><span>Airport-to-airport support</span><span class="tick">✓</span></div><div class="check"><span>Trusted East African network</span><span class="tick">✓</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="quote-inner"><h2>The world has changed. <br><em>Our promise hasn’t.</em></h2><p>For over four decades, we have welcomed travelers to East Africa with the same promise: authentic experiences, expert guidance, and memories that last long after the dust settles.</p></div>
+    </section>
+
+    <section class="voices">
+      <div class="wrap">
+        <div class="kicker">International Trust</div>
+        <h2 class="section-title">A Kenyan brand built for the world.</h2>
+        <div class="review-grid">
+          <div class="map-card"><h3>Travelers arrive from everywhere. Africa stays with them forever.</h3><p>Use this space for real review snippets, TripAdvisor proof, Google rating, SafariBookings comments, and country-of-origin trust markers.</p><div class="pin-list"><span class="pin">USA</span><span class="pin">UK</span><span class="pin">Germany</span><span class="pin">Australia</span><span class="pin">Canada</span><span class="pin">Kenya</span></div></div>
+          <div class="reviews"><div class="review"><div class="stars">★★★★★</div><p>“A beautifully organized safari from the moment we landed. The guides made the Mara feel alive.”</p><strong>International Guest</strong></div><div class="review"><div class="stars">★★★★★</div><p>“Professional, warm, knowledgeable and deeply local. This felt like more than a holiday.”</p><strong>Returning Traveler</strong></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="contact">
+      <div class="wrap">
+        <div class="kicker">Begin</div>
+        <h2>Your African Story Begins Here.</h2>
+        <p>Talk to Kairi’s safari team and design a journey shaped around your dates, pace, budget and dream destinations.</p>
+        <div class="hero-actions" style="justify-content:center"><a class="btn primary" href="mailto:info@kairi.co.ke">Request a Private Quote</a><a class="btn ghost" href="https://wa.me/254722518843">WhatsApp Kairi</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div>© 2026 Kairi Tours & Safaris. Heritage safari concept by Malaika Studios.</div><div class="footer-links"><a href="#legacy">Legacy</a><a href="#journeys">Journeys</a><a href="#contact">Contact</a></div></footer>
+  <script>
+    const nav=document.getElementById('nav');
+    window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>30));
+  </script>
+</body>
+</html>
